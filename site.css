@@ -169,3 +169,73 @@ footer{background:#fff;color:#102b45;border-top:1px solid #dce5ec;padding-top:78
 @media(max-width:500px){footer{padding-top:50px}.footer-grid{grid-template-columns:1fr;gap:30px;padding-bottom:36px}.footer-grid>div:first-child{padding-bottom:3px}.footer-logo{width:230px;margin-bottom:23px}.footer-grid h3{margin-bottom:12px}.footer-grid a,.footer-grid p{font-size:.9rem}.footer-bottom{align-items:flex-start;flex-direction:column;gap:12px}.route-recursos .editorial-cta{row-gap:25px}.route-recursos .editorial-cta .button{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.logo-track{animation:none!important;transform:none;width:100%;will-change:auto}.logo-set{flex:0 0 100%;width:100%;flex-wrap:wrap;justify-content:center}.logo-set[aria-hidden]{display:none}.logo-set .client-item{flex:0 0 25%;width:25%}.signal-packet{animation:none!important}.signal-packet.packet-a{transform:translateX(140px)}.signal-packet.packet-b{transform:translate(-70px,121px)}.signal-packet.packet-c{transform:translate(-70px,-121px)}}
 @media(max-width:700px) and (prefers-reduced-motion:reduce){.logo-set .client-item{flex-basis:50%;width:50%;padding-inline:22px}}
+
+/* APS · Siemens Opcenter APS (rediseño) */
+.aps-hero{background:radial-gradient(circle at 85% 20%,#14467a 0,#0a223b 45%,#061629 100%);color:#fff;overflow:hidden}
+.aps-hero-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:60px;align-items:center;padding-block:45px 85px}
+.aps-hero .detail-back{margin-bottom:45px}
+.aps-hero .eyebrow{color:#9bbede;font-size:.72rem;margin:0 0 24px;max-width:none}
+.aps-hero h1{font-size:clamp(2.8rem,4.4vw,4.4rem);line-height:1.12;letter-spacing:-.045em;margin:0 0 26px}
+.aps-hero .detail-lead{max-width:520px}
+.aps-hero .button:not(.glass){background:#fff;color:#123c6b;border-color:#fff;box-shadow:none}
+.aps-hero .button:not(.glass):hover{background:#dceaff;border-color:#dceaff}
+.aps-hero-partner{display:flex;gap:18px;align-items:center;margin-top:38px;padding-top:26px;border-top:1px solid #ffffff22}
+.aps-hero-partner img{width:150px;background:#fff;border-radius:6px;padding:6px 10px;flex-shrink:0}
+.aps-hero-partner p{margin:0;font-size:.85rem;line-height:1.6;color:#b4c7da;max-width:300px}
+.aps-screen{margin:0;border-radius:10px;overflow:hidden;background:#fff;border:1px solid #d5e0ea;box-shadow:0 18px 45px #0b223a1f}
+.aps-screen img{width:100%;height:auto}
+.aps-screen figcaption{font-size:.78rem;line-height:1.6;color:#5b6e84;padding:12px 16px;border-top:1px solid #e3eaf1}
+.aps-hero-screen{border-color:#ffffff2e;box-shadow:0 35px 80px #00000066;transform:perspective(1600px) rotateY(-5deg);transform-origin:left center}
+.aps-hero-screen figcaption{background:#0c2640;color:#b4c7da;border-top-color:#ffffff1a}
+.aps-screen-bar{display:flex;align-items:center;gap:7px;background:#e9eef4;padding:10px 14px;border-bottom:1px solid #d5e0ea}
+.aps-screen-bar i{width:10px;height:10px;border-radius:50%;background:#c4d0dc}
+.aps-screen-bar i:first-child{background:#ef8a69}
+.aps-screen-bar span{margin-left:10px;font-size:.72rem;letter-spacing:.06em;color:#4c6279}
+.route-aps #opcenter,.route-aps #integracion,.route-aps #impacto{scroll-margin-top:105px}
+.aps-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.aps-pillars article{background:#f4f7fb;border-top:3px solid #4776a5;border-radius:3px;padding:30px}
+.aps-pillars article:nth-child(3n+2){border-top-color:#e46c45}
+.aps-pillars span{font:500 .75rem 'Sora',sans-serif;color:#7c98b5;letter-spacing:.08em}
+.aps-pillars h3{font-size:1.45rem;margin:16px 0 6px}
+.aps-pillars p{margin:0;font-size:.97rem;color:#586d83}
+.aps-levels-band{background:#eef2f7}
+.aps-levels{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.aps-levels article{background:#fff;border-radius:10px;padding:22px 22px 30px;border:1px solid #dbe4ed}
+.aps-levels .aps-screen{box-shadow:none;margin-bottom:26px;aspect-ratio:16/10}
+.aps-levels .aps-screen img{height:100%;object-fit:cover;object-position:left top}
+.aps-level-tag{font-size:.68rem!important;font-weight:700;letter-spacing:.14em;color:#e46c45!important;margin:0 0 10px}
+.aps-levels h3{font-size:1.5rem;margin-bottom:8px}
+.aps-levels article>p{color:#586d83}
+.aps-levels ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.aps-levels li{position:relative;padding-left:22px;color:#2f4559;line-height:1.55;font-size:.97rem}
+.aps-levels li:before{content:'';position:absolute;left:0;top:.62em;width:10px;height:2px;background:#0039de}
+.aps-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.aps-feature-grid .aps-screen{aspect-ratio:16/10;margin-bottom:22px}
+.aps-feature-grid .aps-screen img{height:100%;object-fit:cover;object-position:left top}
+.aps-feature-grid h3{font-size:1.3rem;margin-bottom:6px}
+.aps-feature-grid p{margin:0;font-size:.97rem;color:#586d83}
+.aps-chips{list-style:none;padding:0;margin:45px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.aps-chips li{border:1px solid #c9d7e5;border-radius:40px;padding:9px 16px;font-size:.88rem;color:#284765;background:#f7f9fc}
+.route-aps .model-nodes p{font-size:.9rem;line-height:1.6;color:#b4c7d9;margin:10px 0 0}
+.route-aps .model-number{letter-spacing:.08em}
+.route-aps #integracion .capability-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.aps-impact-grid{gap:50px 60px}
+.aps-impact-grid .impact-card p{color:#afc1d4;margin:6px 0 0}
+.aps-impact-grid .impact-card strong{font-size:clamp(64px,7vw,104px)}
+.aps-roi{margin:40px 0 0;padding:20px 24px;border-left:3px solid #ff8b65;background:#ffffff0d;color:#d6e2ee!important;max-width:820px}
+.aps-roi strong{color:#fff;font-weight:600}
+.aps-antal{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.aps-antal h2{font-size:clamp(2.2rem,3.3vw,3.2rem);margin-bottom:24px}
+.aps-antal h2 em{font-style:normal;color:#60748d}
+.aps-antal .partner-badge{margin-bottom:0}
+.aps-antal-facts{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.aps-antal-facts>div{background:#0b223a;color:#fff;border-radius:8px;padding:30px}
+.aps-antal-facts strong{display:block;font:500 3.6rem/1 'Sora',sans-serif;letter-spacing:-.05em;color:#fff;margin-bottom:14px}
+.aps-antal-facts>div>span{color:#b4c7d9;font-size:.95rem;line-height:1.6}
+.aps-antal-facts .aps-antal-industries{grid-column:1/-1;background:#eef2f7;display:flex;flex-wrap:wrap;gap:8px;padding:24px}
+.aps-antal-industries span{background:#fff;border:1px solid #d3dfea;border-radius:30px;padding:7px 14px;font-size:.85rem;color:#284765!important}
+@media(max-width:1100px){.aps-hero-grid{grid-template-columns:1fr;gap:45px}.aps-hero-screen{transform:none}.aps-pillars,.aps-feature-grid{grid-template-columns:1fr 1fr}.route-aps #integracion .capability-grid{grid-template-columns:1fr 1fr}.aps-antal{grid-template-columns:1fr;gap:40px}}
+@media(max-width:850px){.aps-levels{grid-template-columns:1fr}.route-aps .model-nodes{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.aps-hero-grid{padding-block:30px 55px}.aps-hero h1{font-size:clamp(2.4rem,9vw,3.2rem)}.aps-hero .detail-back{margin-bottom:35px}.aps-hero-partner{flex-direction:column;align-items:flex-start}.aps-pillars,.aps-feature-grid,.route-aps #integracion .capability-grid,.route-aps .model-nodes{grid-template-columns:1fr}.aps-antal-facts{grid-template-columns:1fr}.aps-levels article{padding:16px 16px 24px}.aps-chips li{font-size:.82rem}.aps-impact-grid .impact-card strong{font-size:68px}}
+/* Menú de soluciones alineado a la derecha (ya no hay enlace de primer nivel a Industrial Intelligence) */
+@media(min-width:1001px){.solutions-panel{left:auto;right:-240px}}
