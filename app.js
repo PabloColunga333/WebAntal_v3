@@ -68,3 +68,38 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
  panel.querySelector('[data-cookie-accept]').addEventListener('click',()=>{try{localStorage.setItem(key,'accepted')}catch{}panel.hidden=true;if(trigger){trigger.focus();trigger=null}});
  reset.addEventListener('click',()=>{try{localStorage.removeItem(key);status.textContent='Preferencia restablecida. El aviso volverá a aparecer mientras no lo aceptes.'}catch{status.textContent='El navegador no permite modificar el almacenamiento. El sitio sigue funcionando.'}reset.hidden=true;panel.querySelector('[data-cookie-accept]').focus()});
 })();
+// Product pages (aps-*): accessible tabs, screenshot viewer, sticky section nav and reveal.
+(()=>{
+ const header=document.querySelector('.header-v5');
+ const setHeader=()=>{if(header)document.documentElement.style.setProperty('--aps-header',header.offsetHeight+'px')};
+ if(document.querySelector('.aps-subnav,.aps-tabs')){setHeader();addEventListener('resize',setHeader,{passive:true})}
+ document.querySelectorAll('[data-aps-tabs]').forEach(root=>{
+  const tabs=[...root.querySelectorAll('[role="tab"]')];
+  const panels=tabs.map(tab=>document.getElementById(tab.getAttribute('aria-controls')));
+  const select=(index,focus)=>{tabs.forEach((tab,i)=>{const on=i===index;tab.setAttribute('aria-selected',String(on));tab.tabIndex=on?0:-1;panels[i].hidden=!on});if(focus){tabs[index].focus();const list=tabs[index].parentElement;list.scrollLeft=Math.max(0,tabs[index].offsetLeft-list.clientWidth/2+tabs[index].offsetWidth/2)}};
+  tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>select(i,false));tab.addEventListener('keydown',event=>{let next=null;if(event.key==='ArrowRight')next=(i+1)%tabs.length;else if(event.key==='ArrowLeft')next=(i-1+tabs.length)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;if(next!==null){event.preventDefault();select(next,true)}})});
+  root.classList.add('aps-tabs-ready');select(Math.max(0,tabs.findIndex(t=>t.getAttribute('aria-selected')==='true')),false);
+ });
+ const viewer=document.querySelector('.aps-viewer');
+ if(viewer&&typeof viewer.showModal==='function'){
+  const img=viewer.querySelector('img');let opener=null;
+  document.querySelectorAll('[data-zoom]').forEach(button=>button.addEventListener('click',()=>{const source=button.querySelector('img');opener=button;img.src=button.dataset.zoom;img.alt=source?source.alt:'';viewer.showModal();viewer.querySelector('.aps-viewer-close').focus()}));
+  viewer.querySelector('.aps-viewer-close').addEventListener('click',()=>viewer.close());
+  viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close()});
+  viewer.addEventListener('close',()=>{img.removeAttribute('src');if(opener)opener.focus()});
+ }
+ const subnav=document.querySelector('.aps-subnav');
+ if(subnav){
+  const links=[...subnav.querySelectorAll('a[href^="#"]')];
+  const pairs=links.map(a=>[a,document.querySelector(a.getAttribute('href'))]).filter(p=>p[1]);
+  const bar=subnav.querySelector('.wrap');let queued=false,last=null;
+  const update=()=>{queued=false;const line=innerHeight*.4;let current=null;pairs.forEach(([a,section])=>{const r=section.getBoundingClientRect();if(r.top<=line&&r.bottom>line)current=a});if(current===last)return;last=current;links.forEach(a=>a===current?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));if(current&&bar.scrollWidth>bar.clientWidth)bar.scrollTo({left:Math.max(0,current.offsetLeft-24),behavior:'smooth'})};
+  addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update)}},{passive:true});update();
+ }
+ const reveal=document.querySelectorAll('[data-aps-reveal]');
+ if(reveal.length&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.body.classList.add('aps-motion');
+  const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('aps-in');io.unobserve(e.target)}}),{threshold:.12});
+  reveal.forEach(el=>io.observe(el));
+ }
+})();
