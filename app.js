@@ -79,11 +79,22 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const select=(index,focus)=>{tabs.forEach((tab,i)=>{const on=i===index;tab.setAttribute('aria-selected',String(on));tab.tabIndex=on?0:-1;panels[i].hidden=!on});if(focus){tabs[index].focus();const list=tabs[index].parentElement;list.scrollLeft=Math.max(0,tabs[index].offsetLeft-list.clientWidth/2+tabs[index].offsetWidth/2)}};
   tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>select(i,false));tab.addEventListener('keydown',event=>{let next=null;if(event.key==='ArrowRight')next=(i+1)%tabs.length;else if(event.key==='ArrowLeft')next=(i-1+tabs.length)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;if(next!==null){event.preventDefault();select(next,true)}})});
   root.classList.add('aps-tabs-ready');select(Math.max(0,tabs.findIndex(t=>t.getAttribute('aria-selected')==='true')),false);
+  const bar=root.querySelector('.aps-tab-progress');
+  if(bar&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+   let current=Math.max(0,tabs.findIndex(t=>t.getAttribute('aria-selected')==='true')),stopped=false;
+   const place=()=>{const t=tabs[current];bar.style.left=(t.offsetLeft+12)+'px';bar.style.width=(t.offsetWidth-24)+'px';bar.classList.remove('is-running');void bar.offsetWidth;if(!stopped)bar.classList.add('is-running')};
+   const stop=()=>{stopped=true;root.classList.remove('aps-autoplay');bar.classList.remove('is-running')};
+   bar.addEventListener('animationend',()=>{if(stopped)return;current=(current+1)%tabs.length;select(current,false);place()});
+   tabs.forEach((t,i)=>t.addEventListener('click',stop));
+   root.addEventListener('keydown',e=>{if(/Arrow|Home|End/.test(e.key))stop()});
+   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!stopped){root.classList.add('aps-autoplay');place();io.disconnect()}}),{threshold:.35});
+   io.observe(root);addEventListener('resize',()=>{if(!stopped)place()},{passive:true});
+  }
  });
  const viewer=document.querySelector('.aps-viewer');
  if(viewer&&typeof viewer.showModal==='function'){
   const img=viewer.querySelector('img');let opener=null;
-  document.querySelectorAll('[data-zoom]').forEach(button=>button.addEventListener('click',()=>{const source=button.querySelector('img');opener=button;img.src=button.dataset.zoom;img.alt=source?source.alt:'';viewer.showModal();viewer.querySelector('.aps-viewer-close').focus()}));
+  document.querySelectorAll('[data-zoom]').forEach(button=>button.addEventListener('click',()=>{const source=button.querySelector('img');opener=button;img.src=button.dataset.zoom;img.alt=button.dataset.zoomAlt||(source?source.alt:'');viewer.showModal();viewer.querySelector('.aps-viewer-close').focus()}));
   viewer.querySelector('.aps-viewer-close').addEventListener('click',()=>viewer.close());
   viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close()});
   viewer.addEventListener('close',()=>{img.removeAttribute('src');if(opener)opener.focus()});
@@ -96,6 +107,27 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const update=()=>{queued=false;const line=innerHeight*.4;let current=null;pairs.forEach(([a,section])=>{const r=section.getBoundingClientRect();if(r.top<=line&&r.bottom>line)current=a});if(current===last)return;last=current;links.forEach(a=>a===current?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));if(current&&bar.scrollWidth>bar.clientWidth)bar.scrollTo({left:Math.max(0,current.offsetLeft-24),behavior:'smooth'})};
   addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update)}},{passive:true});update();
  }
+ const demo=document.querySelector('[data-aps-demo]');
+ if(demo){
+  const buttons=[...document.querySelectorAll('[data-aps-demo-state]')];
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const set=(after,run)=>{demo.classList.toggle('is-scheduled',after);buttons.forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.apsDemoState==='after')===after)));if(run&&!still){demo.classList.remove('is-running');void demo.offsetWidth;demo.classList.add('is-running')}};
+  buttons.forEach(b=>b.addEventListener('click',()=>set(b.dataset.apsDemoState==='after',true)));
+  if(!still&&'IntersectionObserver' in window){set(false,false);const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){io.disconnect();setTimeout(()=>set(true,true),900)}}),{threshold:.5});io.observe(demo)}else set(true,false);
+ }
+ const parallax=document.querySelector('[data-aps-parallax]');
+ if(parallax&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const hero=parallax.closest('.aps-hero');let raf=0;
+  hero.addEventListener('mousemove',e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=hero.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;parallax.style.transform=`translate3d(${(-x*18).toFixed(1)}px,${(-y*12).toFixed(1)}px,0)`})});
+  hero.addEventListener('mouseleave',()=>{parallax.style.transform=''});
+ }
+ const timeline=document.querySelector('[data-aps-timeline]');
+ if(timeline){
+  const steps=[...timeline.querySelectorAll('li')];let q=false;
+  const fill=()=>{q=false;const r=timeline.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.9-r.top)/(innerHeight*.45)));timeline.style.setProperty('--fill',p.toFixed(3));steps.forEach((li,i)=>li.classList.toggle('is-reached',p>=i/(steps.length-1)-.001))};
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(fill)}},{passive:true});fill()}else steps.forEach(li=>li.classList.add('is-reached'));
+ }
+ document.querySelectorAll('[data-aps-scroll]').forEach(b=>b.addEventListener('click',()=>{const c=b.closest('.aps-industries').querySelector('.aps-carousel');const card=c.querySelector('li');c.scrollBy({left:Number(b.dataset.apsScroll)*(card?card.offsetWidth+24:300),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));
  const reveal=document.querySelectorAll('[data-aps-reveal]');
  if(reveal.length&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   document.body.classList.add('aps-motion');
